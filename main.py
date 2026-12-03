@@ -114,7 +114,7 @@ def ch(pos,legal):
    sc.sort(key=lambda t:-t[0])
    best=sc[0][1];root=[(p,c) for _,p,c in sc]
  except D:pass
- return ''.join(chr(s&7|97)+str(s//8+1) for s in best)
+ return ''.join(chr(s%8+97)+str(s//8+1) for s in best)
 while 1:
  g=P("/game",{})
  if g.get("status")=="done":break
